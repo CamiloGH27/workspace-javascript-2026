@@ -14,31 +14,57 @@
 <body>
     <div class="wrapper">
         <div class="panelLeft">
-            
+
         </div>
 
         <div class="practice">
             <h1>Hello world in JavaScript
             </h1>
             <p>
-                Please display a hello world message in JavaScript. 
+                Please display a hello world message in JavaScript.
                 <script>
-                    document.title = "JavaScript Basic -- In class practice -- Yilian Zhang";
+                    document.title = "JavaScript Basic -- In class practice --Juan Camilo Gomez H";
                     // use document.write to display a message
-                    
+                    document.write("welcome to my <b> JavaScript </b>")
                     // use console.log to display a message   
-                  
-                    
+                    console.log("this is for debuggin");
+
                 </script>
             </p>
-            <p> Please import external file hello.js here. 
-                
+            <p> Please import external file hello.js here.
+                <script src="js/hello.js"> </script>
+
             </p>
         </div>
 
         <div class="practice">
             <h1> Variable and Arithemetic Operation</h1>
             <p> Practice on variables </p>
+            <script>
+                var a = 0;
+                var b = 10;
+                var c;
+                var e;
+                var f;
+                var g;
+                var j;
+
+                c = a + b;
+                e = a * b;
+                f = c / e;
+                g = f % a;
+                j = b - f;
+
+
+                document.write("a + b = " + c)
+                document.write("g is = " + g)
+
+
+
+                a = "Name";
+                c = a + b;
+                document.write(" change the type of a  ???" + c)
+            </script>
 
 
         </div>
@@ -47,7 +73,14 @@
             <h1> JavaScript Escape Sequence</h1>
             <p> Write an image to the page </p>
 
+            <script>
+                document.write("<img src='img/die1.png'>");
+            </script>
+
             <p> Write a table to the page </p>
+            <script> document.write("");
+
+            </script>
 
         </div>
 
@@ -55,6 +88,14 @@
             <h1>Window and Document Object </h1>
             <p> Try alert, open, location, url </p>
             <script>
+                document.write("<p> The document is last modified on" + document.lastModified + "</p>")
+                document.location
+
+
+                //try window properties
+                // window.alert("pop up window is not a good practice");
+                //window.open("https://google.com");
+                // window.location.assign("https://usca.edu")
 
             </script>
 
@@ -75,6 +116,12 @@
             <p id="p2"> Paragraph Number two </p>
             <p id="p3"> Paragraph Number three </p>
             <p>Please write JavaScript code to change the content of each paragraph.​
+                <script>
+                    document.getElementById("p1").innerHTML = "<b>Im changed </b> ";
+                    //change the other two paragraphs
+                    document.getElementById("p2").innerHTML = "<b>Im changed again </b> ";
+                    document.getElementById("p3").innerHTML = "<b>Im changed once again </b> ";
+                </script>
             <p>
 
 
@@ -84,14 +131,25 @@
             <h1> Get input from a form </h1>
             <p> Please enter your numbers </p>
             <script>
+                //get value for the first box
                 function calculate() {
+                    var nE1 = document.getElementById("formN1");
+                    var num1 = parseFloat(nE1.value());
+                    console.log("Num1 is " + num1);
+
+                    var nE2 = (document.getElementByName("num2"));
+                    var num2 = parseFloat(nE2.value());
+                    //get answer
+                    var c = num1 + num2;
+                    document.getElementById("result1").textContent = c.toString();
+                    console.log("Num2 is " + num2);
 
 
                 }
             </script>
-            <p> <input type="text" name="addnum1" /> + <input type="text" name="num2">
+            <p> <input type="text" name="addnum1" id="formN1" /> + <input type="text" name="num2" id="formN2" /> =
                 <input type="button" value="=" onclick="calculate();">
-                <label id="result"> ? </label>
+                <label id="result1"> ? </label>
             </p>
 
         </div>
@@ -105,10 +163,34 @@
                     </label>
                 </p>
 
-                <p id="message">
+                <p id="message1">
 
                 </p>
+                <p id="message2">
 
+                </p>
+                <script>
+
+                    function checkname() {
+                        // in the future you need to conect to the database and check the name
+                        //alert("Event works"); //debuggin
+                        var name = document.getElementById("cName").value;
+                        document.getElementById("message1").textContent = "Welcome " + name;
+                    }
+
+                    function checkexisting() {
+                        var name = document.getElementById("cName").value;
+                        document.getElementById("message2").textContent = "No  " + name + " is already in ";
+                    }
+
+                    var iE = document.getElementById("cName");
+                    //assosiate event with action
+                    iE.addEventListener("blur", checkname, false)
+                    iE.addEventListener("change", checkexisting, false);
+
+
+
+                </script>
                 <p>
                     <label> Email:
                         <input type="text" id="cEmail">
@@ -124,21 +206,54 @@
             <input type="text" id="squarenum" placeholder="Type in a number"> <sup> 2 </sup> =
             <label id="squareresult"> ? </label>
 
+            <script>
+
+                function calculateSquare() {
+
+                    var num = document.getElementById("squarenum").value;
+                    var result = num * num;
+                    document.getElementById("squareresult").textContent = result.toString();
+
+                    if (isNaN(result)) {
+                        document.getElementById("squareresult").textContent = "Please enter a number";
+                    }
+                }
+
+                var iE = document.getElementById("squarenum");
+                iE.addEventListener("input", calculateSquare, false);
+
+            </script>
+
         </div>
 
         <div class="practice">
             <h1> Difference between textcontent and innerHTML</h1>
             <p> HTML Try it Editor </p>
             <p>ENTER your code </p>
-            <textarea cols="40" rows="20" id="code">  
+            <textarea cols="40" rows="20" id="code">
 
             </textarea>
 
-            <input type="button" id="tryit" value="Click and Display"> 
+            <input type="button" id="tryit" value="Click and Display">
 
-            <div id="innerHTMLmessage"> 
+            <div id="innerHTMLmessage">
+
+
             </div>
+            <script>
+                function displaycode() {
+                    console.log("button try it click");
+                    //get element and then display it
+                    let code = document.getElementById("code").value;
+                    const message = document.getElementById("innerHTMLmessage");
+                    message.innerHTML = code;
+                }
 
+
+
+                const bE = document.getElementById("tryit");
+                bE.addEventListener("click", displaycode);
+            </script>
 
         </div>
 
@@ -149,19 +264,35 @@
                 <select id="year">
                     <option> 2003</option>
                     <option> 2004</option>
-                </select>.</p>
+                </select>.
+            </p>
             <p>Please enter the condition of the car
                 <select id="condition">
                     <option> Fair</option>
                     <option> Good</option>
-                </select>.</p>
+                </select>.
+            </p>
 
             <p id="price">
 
             </p>
 
             <script type="text/javascript">
+                const yearE = document.getElementById("year");
+                const conditionE = document.getElementById("condition");
+                function getPrice() {
+                    console.log("the value");
+                    let year = yearE.value;
+                    let condition = conditionE.value;
+                    if (year == "2003" && condition == "Fair"){
+                        price = 2000;
+                    }
+                }
 
+
+                //event --actions
+                yearE.addEventListener("change", getPrice);
+                conditionE.addEventListener("change", getPrice);
 
 
             </script>
@@ -173,6 +304,32 @@
             <p> Choose your favorite theme(warm, cool, hot)
                 <input type="text" id="theme">
             </p>
+            <script> 
+                const themeE = document.getElementById("theme");
+
+                function changeTheme() {
+                    let theme = themeE.value;
+                    switch (theme) {
+                        case "warm":
+                            document.body.style.backgroundColor = "orange";
+                            break;
+                        case "cool":
+                            document.body.style.backgroundColor = "blue";
+                            break;
+                        case "hot":
+                            document.body.style.backgroundColor = "red";
+                            break;
+                        case "dark":
+                            document.body.style.backgroundColor = "black";
+                        case "light":
+                            document.body.style.backgroundColor = "yellow";
+                        default:
+                            document.body.style.backgroundColor = "white";
+                    }
+                }
+
+                themeE.addEventListener("blur",changeTheme);
+            </script>
 
         </div>
 
@@ -202,7 +359,33 @@
             <p id="premiumresult">
 
             </p>
-
+            <script>
+               function getPremium(){
+               const rE = document.querySelector("input[name='coverage']:checked");
+                let coverage = rE.value;
+                console.log("coverage is " + coverage);
+                let index = document.getElementById("agegroup").selectedIndex;
+                switch(index){
+                    case 0:
+                        agefactor = 0.1;
+                        break;
+                    case 1:
+                        agefactor = 0.2;
+                        break;
+                    case 2:
+                        agefactor = 0.3;
+                        break;
+                    case 3:
+                        agefactor = 0.4;
+                        break;
+                }
+                // formula 
+                //premium = base + agefactor * coverage;
+                
+               }
+                const pB = document.querySelector("input[value='Check Premium']");
+                pB.addEventListener('click', getPremium);
+            </script>
         </div>
 
 
@@ -233,6 +416,29 @@
 
             </div>
 
+            <script> 
+            const N = document.getElementById("inputnumber2");
+            function showTable(){
+                 let result = "";
+                result += "<table>";
+                //loop to generate the table
+                for(let i=1; i<=N.value; i++){
+                    result += "<tr>";
+                        for(let j=1; j<=N.value; j++){
+                            result += "<td>";
+                            let product = i * j;
+                            result += "" +i+ "x" +j+ "=" +product;
+                            result += "</td>";
+                    }
+                    result += "</tr>";
+                } 
+                result += "</table>";
+                document.querySelector("#loopoutput").innerHTML = result;
+            }
+            //event action
+               Tc = document.querySelector("input[value='Click for multiplication table']");
+               Tc.addEventListener("click", showTable); 
+            </script>
         </div>
 
 
@@ -257,7 +463,7 @@
         <div class="practice">
             <h1>Change Attribute -- Rolling a dice </h1>
             <p> <input type="button" id="roll" value="roll" /> </p>
-            <p> <img src="img/die1.png"> </p>
+            <p> <img id="dieImg" src="img/die1.png"> </p>
             <table>
                 <tr>
                     <th>Result</th>
@@ -279,6 +485,54 @@
                 </tr>
             </table>
 
+            <script>
+               
+               const rE = document.querySelector("#roll");
+               const dieE = document.querySelector("#dieImg")
+               const stat = [0,0,0,0,0,0];
+               function changePic(){
+                    let n = Math.floor(Math.random()*6)+1;
+                    stat[n]++;
+                    let imgname = "img/"+"die"+n+".png";
+                    dieE.setAttribute('src', imgname)
+                    dieE.setAttribute('style', "transform: rotate(0deg) scale(1);")
+                    dieE.animate([
+                    {transform: 'rotate(0deg) scale(1)'},
+                    {transform: 'rotate(180deg) scale(1)'},
+                    {transform: 'rotate(360deg) scale(1)'},
+                    {transform: 'rotate(180deg) scale(1)'},
+                    {transform: 'rotate(0deg) scale(1)'}
+     
+                    ],{duration: 300, iterations:2 })
+
+                document.getElementById("r1").textContent= stat[0].toString();
+
+               }
+
+
+               rE.addEventListener('click',changePic);
+               
+               
+               
+              /* const numbers = [0,1,2,3,4,5,6];
+                numbers.push(100);
+                console.log(numbers);
+                numbers.pop();
+                console.log(numbers);
+                console.log(numbers[0]);
+                numbers[100] = "new number";
+                numbers[K] = "tyy";
+
+
+                for (var i in numbers){
+                    console.log("key" + i + "value" + numbers[i]);
+                }
+
+                numbers.forEach(e => console.log(e));
+
+                */
+            </script>
+
         </div>
 
 
@@ -299,9 +553,24 @@
             <div class="img-container-hide">
                 <img src="img/usca5.jpg" alt="usca">
             </div>
-			<script>
-				
-			</script>
+            <script>
+                var imglist = document.querySelectorAll(".img-container-hide");
+                let index = 0
+                imglist[index].setAttribute('class',"img-container")
+                function swappic(){
+                    //hide image
+                    imglist[index].setAttribute('class',"img-container-hide")
+
+                    //image show next
+                    index++;
+                    imglist[index].setAttribute('class',"img-container")
+
+                }
+
+
+
+                setInterval(swappic, 3000);
+            </script>
 
 
         </div>
@@ -343,10 +612,10 @@
 
 
         <div class="practice">
-            <h1>  HTML Canvas </h1>
+            <h1> HTML Canvas </h1>
             <canvas id="myCanvas" width="200" height="100" style="border:1px solid #000000;">
-                    Your browser does not support the HTML5 canvas tag.</canvas>
-            <div id="drawing">  </div>
+                Your browser does not support the HTML5 canvas tag.</canvas>
+            <div id="drawing"> </div>
             <p> Some P5.js examples </p>
             <script src="https://cdn.jsdelivr.net/npm/p5@1/lib/p5.min.js"></script>
             <script src="js/draw.js"></script>
@@ -365,11 +634,9 @@
     <div class="extra1"></div>
     <div class="extra2"></div>
     <div class="extra3"></div>
-    <div class="extra4"></div>
-    <script src="script.js"> </script>
+
+    <script src="script.js"></script>
     <script src="js/practice.js"></script>
-
-
-</body>
-
+    <script src="hello.js"> </script>
+    </body>
 </html>
